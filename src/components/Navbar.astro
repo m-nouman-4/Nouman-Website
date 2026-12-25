@@ -1,0 +1,15 @@
+---
+import Button from './Button.astro';
+import { nav, site, to } from '../data/site.js';
+const path = Astro.url.pathname;
+const current = (h) => (h === to('/') ? path === h : path.startsWith(h)) ? 'page' : undefined;
+---
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href={to('/')} aria-label={`${site.name}, home`}><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#000" /><path d="M10 22V10l12 12V10" fill="none" stroke="#cff363" stroke-width="3.500" stroke-linejoin="round" stroke-linecap="round" /></svg>{site.name}</a>
+    <nav class="nav-links" aria-label="Main">{nav.map((n) => <a href={n.href} data-t={n.label} aria-current={current(n.href)}>{n.label}</a>)}</nav>
+    <Button href="/contact/" label="Contact Now" look="nav" />
+    <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <nav class="mobile-menu" id="menu" aria-label="Mobile"><div>{nav.map((n) => <a href={n.href} aria-current={current(n.href)}>{n.label}</a>)}<Button href="/contact/" label="Contact Now" /></div></nav>
+  </div>
+</header>

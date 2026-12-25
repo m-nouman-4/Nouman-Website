@@ -1,0 +1,13 @@
+---
+import { about } from '../data/site.js';
+const { boxed = false } = Astro.props;
+const twenty = Array.from({ length: 20 }, (_, i) => i % 10);
+---
+<div class:list={['counters', { boxed }]}>
+  {about.counters.map((c) => (
+    <div class="counter" data-count>
+      <p class="num"><span class="sr">{c.value}{c.suffix}</span>{[...String(c.value)].map((d) => <span class="digit" aria-hidden="true"><span class="col" style={`--n:${d}`}>{twenty.map((n) => <i>{n}</i>)}</span></span>)}{c.suffix && <sup aria-hidden="true">{c.suffix}</sup>}</p>
+      <p>{c.label}</p>
+    </div>
+  ))}
+</div>

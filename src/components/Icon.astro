@@ -1,0 +1,13 @@
+---
+const { name } = Astro.props;
+const paths = {
+  arrow: '<path d="M4 12h16m-6-6 6 6-6 6"/>', chevron: '<path d="m9 5 7 7-7 7"/>', plus: '<path d="M12 4v16M4 12h16"/>',
+  phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1z"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>', pin: '<path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.800 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/>',
+  play: '<path d="M7 4.500v15l12-7.500z" fill="currentColor"/>', pause: '<path d="M8 5v14M16 5v14" stroke-width="4"/>', check: '<circle cx="12" cy="12" r="9" fill="currentColor"/><path d="m8 12 3 3 5-6" stroke="var(--tick,#fff)"/>',
+  dribbble: '<circle cx="12" cy="12" r="9"/><path d="M8.500 3.800c3 4 5.500 9 6.500 16M3.200 10.800c6 .2 11-1.300 14.800-5M5.500 18.200c2.500-5 7.500-7 15.400-5.400"/>',
+  behance: '<path d="M3 6h5a3 3 0 0 1 0 6H3zm0 6h5.500a3.200 3.200 0 0 1 0 6.500H3zM15 7h5M14 14.500h7a3.500 3.500 0 1 0-1 2.700"/>',
+  linkedin: '<path d="M6 10v8M6 6.200v.1M10.500 18v-8m0 4c0-5 7.500-5.500 7.500 0v4" stroke-width="2.600"/>', facebook: '<path d="M13 21v-9m3.500-8H15a3 3 0 0 0-3 3v5m-3 1h7" stroke-width="2.400"/>'
+};
+---
+<svg class={`i-${name}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={paths[name]} />

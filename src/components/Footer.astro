@@ -1,0 +1,15 @@
+---
+import Button from './Button.astro';
+import ContactLines from './ContactLines.astro';
+import Form from './Form.astro';
+import { nav, site } from '../data/site.js';
+---
+<footer class="footer">
+  <div class="wrap">
+    <h2 data-reveal="up">Let’s Work <span class="soft">Together</span></h2>
+    <Form name="newsletter" class="news"><label for="news-email">Subscribe for Updates</label><div class="news-row"><input id="news-email" type="email" name="email" placeholder="Enter your email" autocomplete="email" required /><Button label="Send" look="dark" plain /></div></Form>
+    <div class="foot-contacts"><ContactLines place /></div>
+    <div class="foot-social">{site.socials.map((s) => <a href={s.href} target={s.icon === 'mail' ? undefined : '_blank'} rel="noopener">{s.name}</a>)}</div>
+    <div class="foot-end"><p>© {new Date().getFullYear()} {site.name} {site.lastName}</p><nav aria-label="Footer">{nav.map((n) => <a href={n.href}>{n.label}</a>)}</nav></div>
+  </div>
+</footer>

@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import Button from '../../components/Button.astro';
+import Heading from '../../components/Heading.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Form from '../../components/Form.astro';
+import Icon from '../../components/Icon.astro';
+import Pic from '../../components/Pic.astro';
+import PostCard from '../../components/PostCard.astro';
+import { to } from '../../data/site.js';
+import { posts, categories, slugify, niceDate } from '../../data/collections.js';
+export const getStaticPaths = () => posts.map((p) => ({ params: { slug: p.slug } }));
+const post = posts.find((p) => p.slug === Astro.params.slug);
+const html = await post.html();
+const others = posts.filter((p) => p !== post);
+const link = encodeURIComponent(new URL(Astro.url.pathname, Astro.site));
+const share = [['Facebook', `https://www.facebook.com/sharer/sharer.php?u=${link}`], ['X', `https://x.com/intent/post?url=${link}`], ['LinkedIn', `https://www.linkedin.com/sharing/share-offsite/?url=${link}`]];
+---
+<Base title={post.title} description={html.replace(/<[^>]+>/g, '').trim().split('. ')[0] + '.'} image={`/images/${post.image}.webp`}>
+  <section class="inner light"><div class="wrap"><Heading as="h1" strong={post.title} wide><Crumbs slot="top" items={[{ label: 'Blog', href: '/blog/' }, { label: 'Article' }]} /><p class="post-meta"><a href={to(`/blog/category/${slugify(post.category)}/`)}>{post.category}</a><time datetime={post.date}>{niceDate(post.date)}</time></p></Heading></div></section>
+  <section class="section"><div class="wrap article">
+    <article><div class="wide-shot" data-zoom="1.2"><Pic name={post.image} eager /></div><div class="prose" set:html={html} />
+      <div class="shots">{post.bottom.map((b) => <div data-reveal="up"><Pic name={b} /></div>)}</div>
+      <div class="share"><span>Share:</span>{share.map(([n, h]) => <a href={h} target="_blank" rel="noopener">{n}</a>)}</div>
+      <div class="comment"><h2>Leave a Reply</h2><p>Your email address will not be published. Required fields are marked *</p>
+        <Form name="comment"><input type="hidden" name="post" value={post.slug} /><div class="two"><label><span>Name *</span><input name="name" autocomplete="name" required /></label><label><span>Email *</span><input type="email" name="email" autocomplete="email" required /></label></div><label><span>Comment *</span><textarea name="message" required></textarea></label><Button label="Post Comment" look="dark" plain /></Form></div>
+    </article>
+    <aside class="aside"><div class="cats"><h2>Explore Categories</h2>{categories.map((c) => <a href={to(`/blog/category/${slugify(c)}/`)}>{c}<Icon name="chevron" width="18" /></a>)}</div>
+      <div><h2>Featured Post</h2>{others.map((p) => <a class="mini" href={to(`/blog/${p.slug}/`)}><Pic name={p.image} /><div><b>{p.title}</b><span>{p.category}</span></div></a>)}</div></aside>
+  </div></section>
+  <section class="section"><div class="wrap stack"><Heading strong="Related" soft="Articles" /><div class="card-grid three">{others.slice(0, 3).map((p) => <div data-reveal="up"><PostCard post={p} /></div>)}</div></div></section>
+</Base>
+<style is:global>.cats svg { width: 18px; flex: none; }</style>

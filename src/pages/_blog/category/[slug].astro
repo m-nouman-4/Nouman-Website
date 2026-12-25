@@ -1,0 +1,11 @@
+---
+import Base from '../../../layouts/Base.astro';
+import BlogList from '../../../components/BlogList.astro';
+import { posts, categories, slugify } from '../../../data/collections.js';
+export const getStaticPaths = () => categories.map((name) => ({ params: { slug: slugify(name) }, props: { name } }));
+const { name } = Astro.props;
+const text = `Articles filed under ${name}.`;
+---
+<Base title={`${name} articles`} description={text}>
+  <BlogList posts={posts.filter((p) => p.category === name)} crumbs={[{ label: 'Blog', href: '/blog/' }, { label: name }]} strong={name} soft="articles" text={text} />
+</Base>

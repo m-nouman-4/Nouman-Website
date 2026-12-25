@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import BlogList from '../../components/BlogList.astro';
+import { posts } from '../../data/collections.js';
+const text = 'Thoughts on UX, product design and working with AI, first shared on my LinkedIn.';
+---
+<Base title="Blog" description={text}>
+  <BlogList posts={posts} crumbs={[{ label: 'Blog' }]} strong="Thoughts on" soft="Design & Creativity" text={text} />
+</Base>

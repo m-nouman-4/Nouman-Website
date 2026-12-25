@@ -1,0 +1,105 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import Heading from '../components/Heading.astro';
+import Icon from '../components/Icon.astro';
+import Pic from '../components/Pic.astro';
+import Counters from '../components/Counters.astro';
+import VideoThumb from '../components/VideoThumb.astro';
+import ContactLines from '../components/ContactLines.astro';
+import WhyChoose from '../components/WhyChoose.astro';
+import Testimonials from '../components/Testimonials.astro';
+import Cta from '../components/Cta.astro';
+import Card from '../components/Card.astro';
+import PostCard from '../components/PostCard.astro';
+import { site, about, services, philosophy, edge, experience, clients, text } from '../data/site.js';
+import { works, homeWorks, homeCases, posts } from '../data/collections.js';
+const logos = [...clients, ...clients];
+const slides = works.slice(0, 4);
+---
+<Base>
+  <section class="hero"><div class="wrap hero-grid">
+    <div class="hero-left">
+      <p class="hello" data-reveal="up">{site.hello}</p>
+      <h1 data-reveal="up" style="--d:100ms">{site.name}{site.lastName && <><br /><span class="soft">{site.lastName}</span></>}</h1>
+      <p data-reveal="up" style="--d:200ms">{site.intro}</p>
+      <div data-reveal="up" style="--d:300ms"><Button href="/contact/" label="Let’s Connect" /></div>
+    </div>
+    <div class="hero-mid" data-reveal="up" style="--d:200ms"><div class="portrait-card">
+      <div class="portrait"><Pic name="portrait" alt={`Portrait of ${site.name}`} eager />
+        <div class="socials">{site.socials.map((s) => <a href={s.href} target={s.icon === 'mail' ? undefined : '_blank'} rel="noopener" aria-label={s.name}><Icon name={s.icon} /></a>)}</div></div>
+      <p class="available">{site.availability}</p>
+    </div></div>
+    <div class="hero-right">
+      <p class="award-line" data-reveal="up" style="--d:200ms">{site.award}</p>
+      <p class="role" data-reveal="up" style="--d:300ms">{site.role[0]}<br /><span class="soft">{site.role[1]}</span></p>
+      <div class="clients" data-reveal="up" style="--d:400ms"><p><b>{site.audience}</b> {site.audienceLabel}</p><p>{site.audienceNote}</p></div>
+    </div>
+  </div></section>
+
+  <section class="brands"><div class="wrap"><h2>Trusted clients</h2>
+    <div class="marquee"><ul>{logos.map((c, i) => <li aria-hidden={i >= clients.length ? 'true' : undefined}><Pic name={c.logo} alt={i < clients.length ? c.name : ''} eager fetchpriority="low" /></li>)}</ul></div>
+  </div></section>
+
+  <section class="section dark on-dark"><div class="wrap about-dark">
+    <div class="about-copy"><h2 class="statement" data-reveal="left">{about.dark[0]} <span class="soft">{about.dark[1]}</span></h2><div class="contacts" data-reveal="left" style="--d:150ms"><ContactLines /></div><div data-reveal="left" style="--d:300ms"><Button href="#works" label="See Our Works" look="white" /></div></div>
+    <div class="slider about-slider" data-slider data-every="2000" data-speed="500" role="group" aria-label="Selected work" data-reveal="right">
+      <div class="view"><div class="track">{slides.map((w) => <div class="slide"><div><Pic name={w.tall} alt={`${w.card} screens`} class="cover" /></div></div>)}</div></div>
+      <div class="slider-ui">{[1, 2, 3, 4].map((n) => <button class="dot" type="button" data-go aria-label={`Show image ${n}`}></button>)}<button class="pause" type="button" data-pause aria-label="Pause slides"><Icon name="pause" /><Icon name="play" /></button></div>
+    </div>
+  </div></section>
+
+  <section class="section light about-light"><div class="wrap stack">
+    <p class="statement" data-reveal="up">{about.light[0]} <span class="soft">{about.light[1]}</span></p>
+    <div class="facts"><div data-reveal="left"><VideoThumb /></div><div data-reveal="right"><Counters /></div></div>
+  </div></section>
+
+  <section class="svc" data-services id="services"><div class="wrap svc-pin">
+    <div class="head-row"><Heading pill="Service" strong="My" soft="Services" text={text.services} /><div data-reveal="up"><Button href="/service/" label="View My Service" look="dark" /></div></div>
+    <div>{services.map((s, i) => (
+      <article class="svc-row" style={`--i:${i}`}><h3>{s.title}</h3><div class="svc-body"><div class="svc-in"><div><p>{s.text}</p><ul class="bullets">{s.points.map((p) => <li>{p}</li>)}</ul></div><div class="pic"><Pic name={s.image} class="cover" /></div></div></div></article>
+    ))}</div>
+  </div></section>
+
+  <WhyChoose />
+
+  <section class="philosophy dark on-dark" data-philosophy><Pic name="philosophy" /><div class="wrap"><p>{philosophy.map((l) => <><span class="ph-line">{l}</span>{' '}</>)}</p></div></section>
+
+  <section class="section" id="works"><div class="wrap stack">
+    <div class="head-row"><Heading pill="Featured project" strong="My Recent" soft="Works" text={text.common} /><div data-reveal="up"><Button href="/work/" label="View All Projects" look="dark" /></div></div>
+    <div class="card-grid">{homeWorks.map((w, i) => <div data-reveal="up" style={`--d:${(i % 2) * 150}ms`}><Card href={`/work/${w.slug}/`} image={w.image} disc="View Work" title={w.card} text={w.client} tag={w.tag} /></div>)}</div>
+  </div></section>
+
+  <section class="section"><div class="wrap stack">
+    <Heading pill="Case study" strong="Recent" soft="Case Study" text={text.common} centre />
+    <div>{homeCases.map((c, i) => (
+      <div class="tilt" data-tilt><article class:list={['case-card', { 'on-dark': i === 1 }]}>
+        <div class="case-img"><Pic name={c.image} /></div>
+        <div class="case-body"><h3>{c.title}</h3><p>{c.summary}</p>
+          <div class="case-facts"><div><h4>Problem</h4><p>{c.problem}</p></div><div><h4>Process</h4><p>{c.process}</p></div><div><h4>Solution</h4><p>{c.solution}</p></div><div><h4>Designed</h4><ul class="bullets">{c.result.map((r) => <li>{r}</li>)}</ul></div></div>
+          <Button href={`/case-study/${c.slug}/`} label="See Case Study" look={i === 1 ? 'white' : 'dark'} /></div>
+      </article></div>
+    ))}</div>
+  </div></section>
+
+  <section class="section"><div class="wrap stack">
+    <Heading pill="Creative edge" strong="My Creative" soft="Edge" text={text.common} centre />
+    <div class="edge"><div class="edge-img"><div data-reveal="shrink"><Pic name="edge" class="cover" /></div></div>
+      <div>{edge.map((e, i) => <article class="edge-card" style={`--i:${i}`}><div><h3>{e.title}</h3><p style="margin-top:14px">{e.text}</p></div><ul class="tags">{e.skills.map((s) => <li>{s}</li>)}</ul></article>)}</div></div>
+  </div></section>
+
+  <Testimonials />
+
+  <section class="section"><div class="wrap stack">
+    <Heading pill="Experience" strong="Experience &" soft="Education" text={text.common} centre />
+    <div class="exp"><div class="exp-img" data-reveal="shrink"><Pic name="experience" class="cover" /></div>
+      <ul data-awards>{experience.map((a) => <li class="award"><Pic name={a.icon} class="icon" /><div><h3>{a.title}</h3><p>{a.role}</p></div><p class="years"><b>{a.years}</b>{a.label}</p></li>)}</ul></div>
+  </div></section>
+
+  <Cta />
+
+  {site.blog && <section class="section"><div class="wrap stack" data-scroller>
+    <div class="head-row"><Heading pill="Blog & article" strong="Resources &" soft="Guides" text={text.blog} /><div class="arrows"><button type="button" data-dir aria-label="Previous posts"><Icon name="arrow" /></button><button type="button" data-dir aria-label="Next posts"><Icon name="arrow" /></button></div></div>
+    <div class="scroller" tabindex="0" role="group" aria-label="Blog posts">{posts.map((p) => <PostCard post={p} />)}</div>
+  </div></section>}
+</Base>

@@ -1,0 +1,8 @@
+---
+import Button from './Button.astro';
+import { cta } from '../data/site.js';
+---
+<section class="section"><div class="wrap"><div class="cta on-dark" data-reveal="up">
+  <div class="cta-main"><h2>{cta.title}</h2><p>{cta.text}</p><Button href="/#works" label="See Our Works" /></div>
+  <div class="cta-facts"><p>{cta.trust}</p>{cta.facts.map(([n, label]) => <p><b>{n}</b>{label}</p>)}</div>
+</div></div></section>

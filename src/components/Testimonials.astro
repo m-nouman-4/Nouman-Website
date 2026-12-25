@@ -1,0 +1,13 @@
+---
+import Heading from './Heading.astro';
+import Icon from './Icon.astro';
+import Pic from './Pic.astro';
+import { testimonials, text } from '../data/site.js';
+---
+<section class="section testimonials"><div class="wrap stack">
+  <Heading pill="Testimonial" strong="What Colleagues" soft="Say" text="Recommendations from people I have worked with, first published on LinkedIn." centre />
+  <div class="slider quotes" data-slider="centre" data-every="2000" data-speed="300" role="group" aria-label="Recommendations">
+    <div class="view"><div class="track">{testimonials.map((t) => <div class="slide"><figure class="quote"><div class="quote-top"><Pic name="why-2" /><Pic name="quote" /></div><blockquote>{t.quote}</blockquote><figcaption><b>{t.name}</b>{t.role}</figcaption></figure></div>)}</div></div>
+    <div class="people"><span class="bubble" aria-hidden="true">{testimonials[0].name}</span>{testimonials.map((t) => <button type="button" data-go data-name={t.name} aria-label={`Show quote from ${t.name}`}>{t.name.split(' ').map((w) => w[0]).join('').slice(0, 2)}</button>)}<button class="pause" type="button" data-pause aria-label="Pause slides"><Icon name="pause" /><Icon name="play" /></button></div>
+  </div>
+</div></section>

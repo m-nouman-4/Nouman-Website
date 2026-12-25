@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import Button from '../../components/Button.astro';
+import Heading from '../../components/Heading.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Form from '../../components/Form.astro';
+import Pic from '../../components/Pic.astro';
+import Faq from '../../components/Faq.astro';
+import Cta from '../../components/Cta.astro';
+import { plans, priceOf, budgets, formServices } from '../../data/site.js';
+export const getStaticPaths = () => plans.map((plan) => ({ params: { slug: plan.slug }, props: { plan } }));
+const { plan } = Astro.props;
+const icons = ['award-a', 'award-c', 'award-b', 'award-a', 'award-c'];
+---
+<Base title={plan.name} description={`${plan.name}. ${plan.text}. Price: ${priceOf(plan).toLowerCase()}.`}>
+  <section class="inner light"><div class="wrap"><Heading as="h1" strong="Select a Plan &" soft="Get Started Today" text="Select the plan that fits your needs and tell me about your project to launch your professional website quickly and confidently." centre wide><Crumbs slot="top" items={[{ label: 'Services', href: '/service/' }, { label: plan.name }]} /></Heading></div></section>
+  <section class="section"><div class="wrap plan-form">
+    <div><h2>Select Your Plan</h2>
+      <Form name="project">
+        <fieldset><legend>Plan</legend>{plans.map((p) => <label class="choice"><input type="radio" name="plan" value={p.name} checked={p.slug === plan.slug} /><span>{p.name}{p.price && `, ${priceOf(p)}`}</span></label>)}</fieldset>
+        <label><span>Name</span><input name="name" placeholder="Your Name" autocomplete="name" required /></label>
+        <div class="two"><label><span>Email</span><input type="email" name="email" placeholder="you@example.com" autocomplete="email" required /></label><label><span>Phone number</span><input type="tel" name="phone" placeholder="(555) 987-2345" autocomplete="tel" /></label></div>
+        <fieldset><legend>Project Budget</legend>{budgets.map((b) => <label class="choice"><input type="radio" name="budget" value={b} /><span>{b}</span></label>)}</fieldset>
+        <label><span>How can we help?</span><textarea name="message" placeholder="Requirements, timeline, and any specific needs..." required></textarea></label>
+        <Button label="Send Request" look="dark" plain full />
+      </Form></div>
+    <div><h2>Our services</h2><ul class="svc-list">{formServices.map((s, i) => <li><Pic name={icons[i]} /><h3>{s.title}</h3><p>{s.text}</p></li>)}</ul></div>
+  </div></section>
+  <Faq /><Cta />
+</Base>

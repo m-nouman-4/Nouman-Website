@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import Heading from '../components/Heading.astro';
+import Crumbs from '../components/Crumbs.astro';
+import Icon from '../components/Icon.astro';
+import Pic from '../components/Pic.astro';
+import Counters from '../components/Counters.astro';
+import VideoThumb from '../components/VideoThumb.astro';
+import ContactLines from '../components/ContactLines.astro';
+import WhyChoose from '../components/WhyChoose.astro';
+import Testimonials from '../components/Testimonials.astro';
+import Cta from '../components/Cta.astro';
+import { site, about, clients } from '../data/site.js';
+---
+<Base title="About" description="Nouman Farooq is a product designer in Lahore, Pakistan, creating web, mobile and SaaS products from research to handoff.">
+  <section class="inner light"><div class="wrap head-row">
+    <Heading as="h1" strong="Designing" soft="digital experiences" text="Product designer working on SaaS, dashboards and mobile apps. I use Figma, design systems and prototyping to turn complex problems into products that feel simple." wide><Crumbs slot="top" items={[{ label: 'About Me' }]} /></Heading>
+    <div data-reveal="up"><Button href="/contact/" label="Let’s Connect" /></div>
+  </div></section>
+
+  <section class="section"><div class="wrap about-top">
+    <div class="photo" data-zoom="1.3"><Pic name="about-portrait" alt={`Portrait of ${site.name}`} class="cover" eager /></div>
+    <div data-reveal="right"><p class="based"><Icon name="pin" />{site.based}</p><h2 class="statement">{about.page[0]} <span class="soft">{about.page[1]}</span></h2><Counters boxed /></div>
+  </div></section>
+
+  <section class="section dark on-dark"><div class="wrap stack">
+    <div class="head-row"><Heading strong="Designing Experiences" soft="That Matter" /><div data-reveal="up"><Button href={site.bookingUrl} label="Book a Call" look="white" /></div></div>
+    <div class="about-video"><div data-reveal="left"><VideoThumb /></div><div data-reveal="right"><p class="statement">I design modern, functional experiences that put users first and make <span class="soft">complexity feel simple.</span></p><div class="contacts"><ContactLines /></div></div></div>
+  </div></section>
+
+  <section class="section"><div class="wrap stack"><Heading strong="Trusted" soft="Clients" centre />
+    <ul class="brand-boxes">{clients.map((c, i) => <li data-reveal="up" style={`--d:${(i % 5) * 100}ms`}><Pic name={c.logo} alt={c.name} /></li>)}</ul></div></section>
+
+  <section class="section light"><div class="wrap stack"><Heading strong="From Concept to Launch" centre />
+    <div class="timeline"><div class="round" data-reveal="shrink"><Pic name="timeline" class="cover" /></div>
+      <ol data-timeline>{about.timeline.map((t) => <li class="step"><h3>{t.title}</h3><p>{t.text}</p></li>)}</ol></div></div></section>
+
+  <WhyChoose /><Testimonials /><Cta />
+</Base>

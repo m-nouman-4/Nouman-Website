@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import Button from '../../components/Button.astro';
+import Heading from '../../components/Heading.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Card from '../../components/Card.astro';
+import Testimonials from '../../components/Testimonials.astro';
+import Cta from '../../components/Cta.astro';
+import { cases } from '../../data/collections.js';
+---
+<Base title="Case Study" description="A breakdown of recent projects, with the process and solutions that shaped the final outcome.">
+  <section class="inner light"><div class="wrap head-row"><Heading as="h1" strong="Recent Case" soft="Study Highlight" text="Dive into my latest project breakdown, where I share the process and solutions that shaped the final outcome." wide><Crumbs slot="top" items={[{ label: 'Case Study' }]} /></Heading><div data-reveal="up"><Button href="#explore" label="Explore Case Study" /></div></div></section>
+  <section class="section" id="explore"><div class="wrap card-grid">{cases.map((c, i) => <div data-reveal="up" style={`--d:${(i % 2) * 150}ms`}><Card href={`/case-study/${c.slug}/`} image={c.image} disc="Explore Study" title={c.title} text={c.summary} tag={c.client} drift={20} zoom /></div>)}</div></section>
+  <Testimonials /><Cta />
+</Base>

@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import Heading from '../components/Heading.astro';
+import Crumbs from '../components/Crumbs.astro';
+import Icon from '../components/Icon.astro';
+import Pic from '../components/Pic.astro';
+import VideoThumb from '../components/VideoThumb.astro';
+import WhyChoose from '../components/WhyChoose.astro';
+import Faq from '../components/Faq.astro';
+import Testimonials from '../components/Testimonials.astro';
+import Cta from '../components/Cta.astro';
+import { site, services, plans, priceOf, customPlan, industries, text } from '../data/site.js';
+---
+<Base title="Services" description="UI/UX, SaaS, website and graphic design services by Nouman Farooq.">
+  <section class="inner light"><div class="wrap hero-two">
+    <Heading as="h1" strong="Designing Products That" soft="Feel Effortless" text="UI/UX, SaaS, website and graphic design, from the first user flow to files your developers can build from."><Crumbs slot="top" items={[{ label: 'Service' }]} /><div data-reveal="up" style="--d:300ms"><Button href="#explore" label="Explore Service" /></div></Heading>
+    <div data-reveal="right"><VideoThumb /></div>
+  </div></section>
+
+  <div id="explore">{services.map((s, i) => (
+    <section class:list={['section', { 'dark on-dark': i % 2 }]}><div class="wrap svc-block">
+      <div class="head-row"><Heading pill={s.title} strong={s.headline} /><div data-reveal="up"><Button href="/#works" label="See Our Works" look={i % 2 ? 'white' : 'dark'} /></div></div>
+      <div class="split"><div data-reveal="left"><p>{s.lead}</p><ul class="checks">{s.checks.map((c) => <li><Pic name={i % 2 ? 'check-light' : 'check-dark'} />{c}</li>)}</ul><h3>Tools & Tech</h3><ul class="tags">{s.tools.map((t) => <li>{t}</li>)}</ul></div><div class="pic" data-reveal="right"><Pic name={s.pageImages[0]} /></div></div>
+      <div class="split"><div class="pic" data-reveal="left"><Pic name={s.pageImages[1]} /></div><div class="process" data-reveal="right"><div class="process-head"><h3>Work Process</h3><p>{s.process}</p></div><ol>{s.steps.map((p, n) => <li><span aria-hidden="true">{n + 1}</span><div><h4>{p.title}</h4><p>{p.text}</p></div></li>)}</ol></div></div>
+    </div></section>
+  ))}</div>
+
+  <WhyChoose />
+
+  <section class="section" id="pricing"><div class="wrap stack"><Heading pill="Pricing" strong="Choose" soft="the plan" text={text.common} centre />
+    <div class="prices">{plans.map((p, i) => (
+      <article class:list={['price', { 'popular on-dark': p.popular }]} data-reveal="up" style={`--d:${i * 150}ms`}><div><h3>{p.name}{p.popular && <span>Popular</span>}</h3><p style="margin-top:12px">{p.text}</p></div><p class="amount">{priceOf(p)}</p><Button href={`/pricing/${p.slug}/`} label="Start Your Project Now" look={p.popular ? 'lime' : 'grey'} plain full /><ul style={p.popular ? '--tick:#313131' : undefined}>{p.features.map((f) => <li><Icon name="check" />{f}</li>)}</ul></article>
+    ))}</div>
+    <div class="custom on-dark" data-reveal="up"><div><h3>{customPlan.title}</h3><p>{customPlan.text}</p></div><Button href={site.bookingUrl} label="Book a Call" /></div>
+  </div></section>
+
+  <section class="section"><div class="wrap stack"><div class="head-row"><Heading strong="Industries I" soft="Design For" text={text.industries} /><div data-reveal="up"><Button href="/#works" label="See Our Works" look="dark" /></div></div>
+    <ul class="industries">{industries.map((x, i) => <li data-reveal="up" style={`--d:${(i % 2) * 150}ms`}><div class="pic"><Pic name={x.image} /></div><div class="card-meta"><h3>{x.title}</h3><span>{x.tag}</span></div></li>)}</ul></div></section>
+
+  <Faq /><Testimonials /><Cta />
+</Base>

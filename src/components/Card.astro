@@ -1,0 +1,9 @@
+---
+import Pic from './Pic.astro';
+import { to } from '../data/site.js';
+const { href, image, disc, title, text, tag, zoom = false, drift = 40, small = false } = Astro.props;
+---
+<a class:list={['card', { zoom }]} href={to(href)}>
+  <div class="card-pic" data-drift={drift} style={drift < 40 ? '--pop:.3s' : undefined}><Pic name={image} /><span class="disc-label" aria-hidden="true">{disc}</span></div>
+  <div class="card-meta"><div><h3>{title}</h3><p>{text}</p></div>{tag && <span>{tag}</span>}</div>
+</a>

@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import Heading from '../../components/Heading.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Card from '../../components/Card.astro';
+import Cta from '../../components/Cta.astro';
+import { works } from '../../data/collections.js';
+---
+<Base title="Projects" description="SaaS dashboards, mobile apps and websites designed by Nouman Farooq, from home care and finance to legal AI.">
+  <section class="inner light"><div class="wrap"><Heading as="h1" strong="All" soft="Projects" text="SaaS dashboards, mobile apps and websites, each designed around the people who use them." wide><Crumbs slot="top" items={[{ label: 'Projects' }]} /></Heading></div></section>
+  <section class="section"><div class="wrap card-grid">{works.map((w, i) => <div data-reveal="up" style={`--d:${(i % 2) * 150}ms`}><Card href={`/work/${w.slug}/`} image={w.image} disc="View Work" title={w.card} text={w.client} tag={w.tag} /></div>)}</div></section>
+  <Cta />
+</Base>

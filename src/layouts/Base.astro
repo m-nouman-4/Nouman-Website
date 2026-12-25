@@ -1,0 +1,34 @@
+---
+import '@fontsource-variable/schibsted-grotesk';
+import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import { site, to } from '../data/site.js';
+const { title, description = site.description, image = '/images/sevana-wide.webp' } = Astro.props;
+const owner = `${site.name} ${site.lastName}`.trim();
+const full = title ? `${title} | ${owner}` : `${owner} | ${site.role.join(' ')}`;
+const link = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title><meta name="description" content={description} />
+    {site.draft && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={link} /><link rel="icon" href={to('/favicon.svg')} type="image/svg+xml" /><meta name="theme-color" content="#313131" />
+    <meta property="og:type" content="website" /><meta property="og:title" content={full} /><meta property="og:description" content={description} /><meta property="og:image" content={new URL(to(image), Astro.site)} /><meta property="og:url" content={link} /><meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      // Animations need this class. It is left out for visitors who ask for less motion, and removed if the script fails to load.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { document.documentElement.classList.add('motion'); setTimeout(() => window.__ready || document.documentElement.classList.remove('motion'), 5000); }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Navbar />
+    <main id="main"><slot /></main>
+    <Footer />
+    <dialog id="video" data-id={site.youtubeId} aria-label="Video"><button class="dialog-close" type="button" data-close aria-label="Close video"><Icon name="plus" /></button><div class="video-frame">{!site.youtubeId && <video src={to('/media/projects.mp4')} poster={to('/media/projects.jpg')} controls playsinline preload="none"></video>}</div></dialog>
+    <script>import '../scripts/main.js';</script>
+  </body>
+</html>

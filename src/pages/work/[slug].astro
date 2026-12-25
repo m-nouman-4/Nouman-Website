@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import Button from '../../components/Button.astro';
+import Heading from '../../components/Heading.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Pic from '../../components/Pic.astro';
+import Card from '../../components/Card.astro';
+import { works, cases } from '../../data/collections.js';
+export const getStaticPaths = () => works.map((w) => ({ params: { slug: w.slug } }));
+const at = works.findIndex((w) => w.slug === Astro.params.slug);
+const w = works[at];
+const others = [1, 2, 3, 4].map((n) => works[(at + n) % works.length]);
+const study = cases.find((c) => c.image === w.image);
+const lists = [['Objective', w.objective], ['Key Features Designed', w.features], ['What I Designed', w.designed]];
+---
+<Base title={w.title} description={w.summary} image={`/images/${w.hero}.webp`}>
+  <section class="inner light"><div class="wrap"><Heading as="h1" strong={w.title} text={w.summary} wide><Crumbs slot="top" items={[{ label: 'Projects', href: '/work/' }, { label: w.card }]} /></Heading></div></section>
+  <section class="section"><div class="wrap stack">
+    <div class="wide-shot" data-zoom="1.3"><Pic name={w.hero} eager /></div>
+    <dl class="fact-row"><div><dt>Project</dt><dd>{w.card}</dd></div><div><dt>Tool used</dt><dd>{w.tools}</dd></div><div><dt>Color</dt><dd><span class="swatch" style={`background:${w.colour}`}></span>{w.colour}</dd></div><div><dt>Project Type</dt><dd>{w.type}</dd></div></dl>
+    <div class="points">{lists.map(([title, items]) => <div data-reveal="up"><h2>{title}</h2><ul class="bullets">{items.map((i) => <li>{i}</li>)}</ul></div>)}</div>
+    <div class:list={['shots', { two: w.gallery.length !== 3 }]}>{w.gallery.map((g, i) => <div data-reveal="up" style={`--d:${(i % 2) * 150}ms`}><Pic name={g} alt={`${w.card} screen`} /></div>)}</div>
+    {study && <div data-reveal="up"><Button href={`/case-study/${study.slug}/`} label="Read the Case Study" look="dark" /></div>}
+  </div></section>
+  <section class="section"><div class="wrap stack"><Heading strong="Other" soft="projects" />
+    <div class="card-grid">{others.map((o, i) => <div data-reveal="up" style={`--d:${(i % 2) * 150}ms`}><Card href={`/work/${o.slug}/`} image={o.image} disc="View Work" title={o.card} text={o.client} tag={o.tag} /></div>)}</div></div></section>
+</Base>

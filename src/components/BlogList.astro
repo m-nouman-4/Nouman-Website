@@ -1,0 +1,9 @@
+---
+import Button from './Button.astro';
+import Heading from './Heading.astro';
+import Crumbs from './Crumbs.astro';
+import PostCard from './PostCard.astro';
+const { posts, crumbs, strong, soft, text } = Astro.props;
+---
+<section class="inner light"><div class="wrap head-row"><Heading as="h1" strong={strong} soft={soft} text={text} wide><Crumbs slot="top" items={crumbs} /></Heading><div data-reveal="up"><Button href="#explore-blog" label="Browse Articles" /></div></div></section>
+<section class="section" id="explore-blog"><div class="wrap card-grid three">{posts.map((p, i) => <div data-reveal="up" style={`--d:${(i % 3) * 100}ms`}><PostCard post={p} /></div>)}</div></section>

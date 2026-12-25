@@ -1,0 +1,9 @@
+---
+import { site } from '../data/site.js';
+const { name, class: cls = 'form' } = Astro.props;
+---
+<form class={cls} data-form={name} data-endpoint={site.formEndpoint} data-email={site.email}>
+  <slot />
+  <label class="hp" aria-hidden="true">Leave this empty<input name="_gotcha" tabindex="-1" autocomplete="off" /></label>
+  <p class="form-status" role="status"></p>
+</form>

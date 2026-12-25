@@ -1,0 +1,6 @@
+---
+import Icon from './Icon.astro';
+import { to } from '../data/site.js';
+const { items } = Astro.props;
+---
+<nav class="crumbs" aria-label="Breadcrumb"><a href={to('/')}>Home</a>{items.map((i) => <><Icon name="chevron" />{i.href ? <a href={to(i.href)}>{i.label}</a> : <span aria-current="page">{i.label}</span>}</>)}</nav>

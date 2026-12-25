@@ -1,0 +1,10 @@
+---
+import Icon from './Icon.astro';
+import Pic from './Pic.astro';
+import { to } from '../data/site.js';
+const { still } = Astro.props;
+---
+<button class="video-thumb" type="button" data-video aria-label="Play video">
+  {still ? <Pic name={still} /> : <video src={to('/media/projects.mp4')} poster={to('/media/projects.jpg')} muted loop playsinline preload="none" data-loop tabindex="-1" aria-hidden="true"></video>}
+  <span class="play"><Icon name="play" /></span>
+</button>

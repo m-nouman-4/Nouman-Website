@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import Button from '../../components/Button.astro';
+import Heading from '../../components/Heading.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Pic from '../../components/Pic.astro';
+import Card from '../../components/Card.astro';
+import Testimonials from '../../components/Testimonials.astro';
+import Cta from '../../components/Cta.astro';
+import { cases } from '../../data/collections.js';
+import { text } from '../../data/site.js';
+export const getStaticPaths = () => cases.map((c) => ({ params: { slug: c.slug } }));
+const c = cases.find((x) => x.slug === Astro.params.slug);
+// The Markdown file has four headings: Problem, Process, Solution, What I designed. Pictures go between them.
+const parts = (await c.html()).split(/(?=<h2)/).filter((p) => p.trim());
+const [strong, soft] = c.title.split(' — ');
+const im = c.images;
+const at = cases.indexOf(c);
+const next = [1, 2, 3, 4].map((n) => cases[(at + n) % cases.length]);
+---
+<Base title={strong} description={c.intro.split('. ')[0] + '.'} image={`/images/${im[0]}.webp`}>
+  <section class="inner light"><div class="wrap"><Heading as="h1" strong={`${strong} —`} soft={soft} text={c.summary} wide><Crumbs slot="top" items={[{ label: 'Case Study', href: '/case-study/' }, { label: strong }]} /></Heading></div></section>
+  <section class="section"><div class="wrap stack">
+    <div class="wide-shot" data-zoom="1.3"><Pic name={im[0]} eager /></div>
+    <dl class="fact-row"><div><dt>Project</dt><dd>{c.client}</dd></div><div><dt>Project Type</dt><dd>{c.type}</dd></div><div><dt>Tool used</dt><dd>{c.tools}</dd></div></dl>
+    <p class="statement prose">{c.intro}</p>
+    <div class="prose" set:html={parts[0]} />
+    <div class="wide-shot" data-reveal="up"><Pic name={im[1]} alt={`${c.client} screen`} /></div>
+    <div class="prose" set:html={parts[1]} />
+    <div class="prose" set:html={parts[2]} />
+    {im.slice(2).map((n) => <div class="wide-shot" data-reveal="up"><Pic name={n} alt={`${c.client} screen`} /></div>)}
+    <div class="prose" set:html={parts[3]} />
+  </div></section>
+  <section class="section"><div class="wrap stack"><div class="head-row"><Heading strong="Up next" soft="Case Study" text={text.industries} /><div data-reveal="up"><Button href="/case-study/" label="View All Case Studies" look="dark" /></div></div>
+    <div class="card-grid">{next.map((x) => <div data-reveal="up"><Card href={`/case-study/${x.slug}/`} image={x.image} disc="Explore Study" title={x.title} text={x.summary} tag={x.client} drift={20} zoom /></div>)}</div></div></section>
+  <Testimonials /><Cta />
+</Base>

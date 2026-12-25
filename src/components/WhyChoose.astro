@@ -1,0 +1,11 @@
+---
+import Heading from './Heading.astro';
+import Pic from './Pic.astro';
+import { why, text } from '../data/site.js';
+---
+<section class="section"><div class="wrap stack">
+  <Heading pill="Why choose" strong="Why" soft="Choose me" text={text.common} centre />
+  <ul class="why" data-why>
+    {why.map((w, i) => <li class:list={['why-card', { active: i === 0 }]} data-reveal="up" style={`--d:${i * 100}ms`}><div class="why-in"><Pic name={`why-${i + 1}`} /><div><h3><button type="button" aria-expanded={i === 0 ? 'true' : 'false'}>{w.title}</button></h3><div class="why-text"><p>{w.text}</p></div></div></div></li>)}
+  </ul>
+</div></section>

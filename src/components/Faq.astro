@@ -1,0 +1,11 @@
+---
+import Heading from './Heading.astro';
+import Icon from './Icon.astro';
+import Pic from './Pic.astro';
+import { faqs } from '../data/site.js';
+---
+<section class="section"><div class="wrap stack">
+  <Heading pill="FAQ" strong="Clear Answers to" soft="Common Questions" text="Get straightforward solutions that make your questions easy to understand." centre />
+  <div class="faq-grid"><div class="round" data-reveal="left"><Pic name="lifelaunch-tall" class="cover" /></div>
+    <ul class="faq" data-reveal="right">{faqs.map((f, i) => <li><h3><button type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`faq-${i}`}>{f.q}<Icon name="plus" /></button></h3><div class="answer" id={`faq-${i}`}><p>{f.a}</p></div></li>)}</ul></div>
+</div></section>

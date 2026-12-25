@@ -1,0 +1,10 @@
+---
+import Pic from './Pic.astro';
+import { to } from '../data/site.js';
+import { niceDate } from '../data/collections.js';
+const { post } = Astro.props;
+---
+<a class="card" href={to(`/blog/${post.slug}/`)}>
+  <div class="card-pic" data-drift="20" style="--pop:.3s"><Pic name={post.image} /><span class="disc-label" aria-hidden="true">View Blog</span></div>
+  <div class="card-sub"><span>{post.category}</span><time datetime={post.date}>{niceDate(post.date)}</time></div><h3>{post.title}</h3>
+</a>
