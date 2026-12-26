@@ -28,7 +28,8 @@ I mapped the product by role before drawing any screen:
 
 ## Solution
 
-- **A home screen that starts with what is due,** with the rent, tenancy progress and a short to-do list where every item has one action.
+- **A dashboard for supervisors** that opens on the health of every home, then the decisions waiting, late rent, team work and upcoming safety checks.
+- **A tenant home screen that starts with what is due,** with the rent, tenancy progress and a short to-do list where every item has one action.
 - **A repair tracker** that runs from Reported to Fixed, with a plain note on what happens next and who pays.
 - **A guided repair form** for the room, urgency, photos and the times someone is at home.
 - **Emergency advice beside the form,** so urgent problems reach the right number first.

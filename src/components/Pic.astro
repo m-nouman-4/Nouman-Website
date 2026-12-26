@@ -1,5 +1,6 @@
 ---
 import { img } from '../data/site.js';
 const { name, alt = '', eager = false, class: cls, ...rest } = Astro.props;
+const pic = img(name);
 ---
-<img {...img(name)} alt={alt} class={cls} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" {...rest} />
+<img {...pic} sizes={pic.srcset && (eager ? '100vw' : 'auto, 100vw')} alt={alt} class={cls} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" {...rest} />

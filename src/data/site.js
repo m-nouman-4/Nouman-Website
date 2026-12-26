@@ -5,7 +5,11 @@ import sizes from './image-sizes.json';
 // Adds the folder the site is served from, such as /Nouman-Website on GitHub Pages, to an internal address
 export const to = (path) => (path?.startsWith('/') ? import.meta.env.BASE_URL.replace(/\/$/, '') + path : path);
 
-export const img = (name) => ({ src: to(`/images/${name}.webp`), width: sizes[name]?.[0], height: sizes[name]?.[1] });
+// Sizes come from image-sizes.json as [width, height, [smaller widths]]. Smaller copies are named <name>-w640.webp and so on.
+export const img = (name) => {
+  const [width, height, small] = sizes[name] || [], src = to(`/images/${name}.webp`);
+  return { src, width, height, srcset: small && [...small.map((w) => `${to(`/images/${name}-w${w}.webp`)} ${w}w`), `${src} ${width}w`].join(', ') };
+};
 
 const common = 'Turning complex problems into simple, user-friendly products, from early research to developer handoff.';
 
