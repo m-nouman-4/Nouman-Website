@@ -27,7 +27,8 @@ if (motion) {
   const services = $('[data-services]');
   if (services) {
     const rows = $$('.svc-row', services).map((row) => ({ head: $('h3', row), body: $('.svc-body', row) }));
-    const times = [[0.2, 0.25, 0.35, 0.45], [0.35, 0.45, 0.5, 0.55], [0.5, 0.55, 0.6, 0.65], [0.6, 0.65, 0.7, 0.75]];
+    // open from, open by, close from, close by: the first starts open and the last stays open, so a project always shows
+    const times = [[-1, 0, 0.35, 0.45], [0.35, 0.45, 0.5, 0.55], [0.5, 0.55, 0.6, 0.65], [0.6, 0.65, 2, 3]];
     add(services, (p) => rows.forEach(({ head, body }, i) => {
       if (!pinned.matches) { body.style.height = head.style.transform = ''; return; }
       const t = times[i] || times[3];

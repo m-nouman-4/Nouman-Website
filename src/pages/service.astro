@@ -21,8 +21,8 @@ import { site, services, plans, priceOf, customPlan, industries, text } from '..
   <div id="explore">{services.map((s, i) => (
     <section class:list={['section', { 'dark on-dark': i % 2 }]}><div class="wrap svc-block">
       <div class="head-row"><Heading pill={s.title} strong={s.headline} /><div data-reveal="up"><Button href="/#works" label="See Our Works" look={i % 2 ? 'white' : 'dark'} /></div></div>
-      <div class="split"><div data-reveal="left"><p>{s.lead}</p><ul class="checks">{s.checks.map((c) => <li><Pic name={i % 2 ? 'check-light' : 'check-dark'} />{c}</li>)}</ul><h3>Tools & Tech</h3><ul class="tags">{s.tools.map((t) => <li>{t}</li>)}</ul></div><div class="pic" data-reveal="right"><Pic name={s.pageImages[0]} /></div></div>
-      <div class="split"><div class="pic" data-reveal="left"><Pic name={s.pageImages[1]} /></div><div class="process" data-reveal="right"><div class="process-head"><h3>Work Process</h3><p>{s.process}</p></div><ol>{s.steps.map((p, n) => <li><span aria-hidden="true">{n + 1}</span><div><h4>{p.title}</h4><p>{p.text}</p></div></li>)}</ol></div></div>
+      <div class="split"><div data-reveal="left"><p>{s.lead}</p><ul class="checks">{s.checks.map((c) => <li><Pic name={i % 2 ? 'check-light' : 'check-dark'} />{c}</li>)}</ul><h3>Tools & Tech</h3><ul class="tags">{s.tools.map((t) => <li>{t}</li>)}</ul></div><div class="pic" data-reveal="right"><Pic name={s.pageImages[0]} alt={`${s.shows[1]} design`} /></div></div>
+      <div class="split"><div class="pic" data-reveal="left"><Pic name={s.pageImages[1]} alt={`${s.shows[2]} design`} /></div><div class="process" data-reveal="right"><div class="process-head"><h3>Work Process</h3><p>{s.process}</p></div><ol>{s.steps.map((p, n) => <li><span aria-hidden="true">{n + 1}</span><div><h4>{p.title}</h4><p>{p.text}</p></div></li>)}</ol></div></div>
     </div></section>
   ))}</div>
 

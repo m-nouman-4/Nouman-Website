@@ -57,7 +57,7 @@ const slides = works.slice(0, 4);
   <section class="svc" data-services id="services"><div class="wrap svc-pin">
     <div class="head-row"><Heading pill="Service" strong="My" soft="Services" text={text.services} /><div data-reveal="up"><Button href="/service/" label="View My Service" look="dark" /></div></div>
     <div>{services.map((s, i) => (
-      <article class="svc-row" style={`--i:${i}`}><h3>{s.title}</h3><div class="svc-body"><div class="svc-in"><div><p>{s.text}</p><ul class="bullets">{s.points.map((p) => <li>{p}</li>)}</ul></div><div class="pic"><Pic name={s.image} class="cover" /></div></div></div></article>
+      <article class="svc-row" style={`--i:${i}`}><h3>{s.title}</h3><div class="svc-body"><div class="svc-in"><div><p>{s.text}</p><ul class="bullets">{s.points.map((p) => <li>{p}</li>)}</ul></div><div class="pic"><Pic name={s.image} alt={`${s.shows[0]} design`} class="cover" /></div></div></div></article>
     ))}</div>
   </div></section>
 

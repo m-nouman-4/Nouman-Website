@@ -173,7 +173,7 @@ h4 { font-size: var(--h4); line-height: 1.25; }
 
 /* ---------- Services ---------- */
 .svc { padding-block: var(--sec); }
-.svc-row { border-bottom: 1px solid var(--g4); background: #fff; } .svc-row h3 { padding-block: 22px; text-transform: uppercase; transform-origin: left center; font-weight: 400; }
+.svc-row { border-bottom: 1px solid var(--g4); background: #fff; } .svc-row h3 { padding-block: 22px; text-transform: uppercase; transform-origin: left center; font-weight: 400; width: fit-content; }
 .svc-in { display: grid; grid-template-columns: 1fr minmax(0, 440px); gap: 40px; justify-content: space-between; padding: 6px 0 26px; } .svc-in > div { max-width: 520px; } .svc-in ul { margin-top: 14px; }
 .bullets li { position: relative; padding-left: 20px; } .bullets li + li { margin-top: 6px; } .bullets li::before { content: ''; position: absolute; left: 4px; top: .65em; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
 .svc-in .pic { height: 176px; border-radius: 16px; overflow: hidden; background: var(--g5); }
