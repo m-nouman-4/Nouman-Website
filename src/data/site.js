@@ -31,10 +31,12 @@ export const site = {
   // Icons available: linkedin, mail, dribbble, behance, facebook
   socials: [
     { name: 'LinkedIn', icon: 'linkedin', href: 'https://www.linkedin.com/in/noumanfarooqdesign' },
+    { name: 'Behance', icon: 'behance', href: 'https://www.behance.net/muhammadnouman2002' },
     { name: 'Email', icon: 'mail', href: 'mailto:noumanfarooq2002@gmail.com' }
   ]
 };
 export const linkedin = site.socials[0].href;
+export const behance = site.socials[1].href;
 
 export const nav = [
   { label: 'Home', href: to('/') },
