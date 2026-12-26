@@ -65,7 +65,7 @@ export const about = {
   light: ['I design web, mobile and SaaS products end to end,', 'from early research to developer handoff.'],
   page: ['I’m Nouman Farooq, a product designer at SiliconNexus with a computer science degree,', 'designing web apps, mobile apps and SaaS dashboards.'],
   counters: [
-    { value: 2, suffix: '+', label: 'Years of Experience' }, // since February 2024
+    { value: 3, suffix: '+', label: 'Years of Experience' }, // number given by Nouman
     { value: 50, suffix: '+', label: 'Projects' }, // number given by Nouman
     { value: 3, suffix: '', label: 'Product Teams' } // SiliconNexus, HangulSoft, Luri
   ],
