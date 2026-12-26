@@ -4,7 +4,7 @@ title: "The Best Interfaces Are the Ones Users Never Have to Think About"
 category: "UX design"
 date: "2026-07"
 image: "blog-5"
-bottom: ["pay2win-3","mbti-3"]
+bottom: ["pay2win-3","monivo-2"]
 ---
 
 Great UX isn’t about adding more features or creating flashy screens. It’s about designing experiences that feel natural, intuitive, and effortless.
