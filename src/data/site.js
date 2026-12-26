@@ -63,10 +63,10 @@ export const clients = [
 export const about = {
   dark: ['I’m Nouman, a product designer turning complex problems into simple,', 'user-friendly products.'],
   light: ['I design web, mobile and SaaS products end to end,', 'from early research to developer handoff.'],
-  page: ['I’m Nouman Farooq, a product designer at SiliconNexus with a computer science degree,', 'designing web apps, mobile apps and SaaS dashboards in Figma.'],
+  page: ['I’m Nouman Farooq, a product designer at SiliconNexus with a computer science degree,', 'designing web apps, mobile apps and SaaS dashboards.'],
   counters: [
     { value: 2, suffix: '+', label: 'Years of Experience' }, // since February 2024
-    { value: 30, suffix: '+', label: 'Projects in Figma' }, // 32 in the project sheet
+    { value: 50, suffix: '+', label: 'Projects' }, // number given by Nouman
     { value: 3, suffix: '', label: 'Product Teams' } // SiliconNexus, HangulSoft, Luri
   ],
   timeline: [
@@ -146,14 +146,14 @@ export const experience = [
 export const cta = {
   title: 'Have a Complex Problem That Needs a Simple Product?',
   text: 'Tell me what you’re building and who it’s for. Let’s shape it into something people enjoy using.',
-  trust: 'Design with purpose. Results with impact.', facts: [['30+', 'Projects in Figma'], ['4.5K+', 'LinkedIn followers']]
+  trust: 'Design with purpose. Results with impact.', facts: [['50+', 'Projects'], ['4.5K+', 'LinkedIn followers']]
 };
 
 // Set a price (a number, in US dollars) and it replaces "On request" everywhere.
 export const plans = [
   { slug: 'starter-plan', name: 'Starter Plan', price: null, text: 'Best for a landing page or a small website', features: ['UI/UX design for a few key screens', 'Wireframes and structure', 'Responsive layouts', 'Organised Figma files'] },
   { slug: 'professional-plan', name: 'Professional Plan', price: null, popular: true, text: 'Best for a complete website or mobile app', features: ['Full UI/UX design', 'User flows and wireframes', 'Interactive prototype', 'Reusable components', 'Developer handoff'] },
-  { slug: 'premium-plan', name: 'Premium Plan', price: null, text: 'Best for SaaS products and complex dashboards', features: ['End-to-end product design', 'Research and usability review', 'User and admin areas', 'Design system in Figma', 'Developer handoff and QA'] }
+  { slug: 'premium-plan', name: 'Premium Plan', price: null, text: 'Best for SaaS products and complex dashboards', features: ['End-to-end product design', 'Research and usability review', 'User and admin areas', 'Design system', 'Developer handoff and QA'] }
 ];
 export const priceOf = (plan) => (plan.price ? `$${plan.price}` : 'On request');
 export const customPlan = { title: 'Custom UI/UX Design Plan', text: 'Every project is unique, and sometimes standard plans don’t cover all your needs. The Custom Plan is designed around yours.' };

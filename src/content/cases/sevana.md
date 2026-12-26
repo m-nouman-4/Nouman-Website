@@ -24,7 +24,7 @@ I worked from structure to detail:
 
 - Gave each audience its own page, with a headline and benefits written for them.
 - Kept the layout the same across those pages, so moving between them feels familiar.
-- Built buttons, navigation, cards and questions as shared components in Figma.
+- Built buttons, navigation, cards and questions as shared components.
 
 ## Solution
 
