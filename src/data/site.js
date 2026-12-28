@@ -60,7 +60,7 @@ export const text = {
 
 // Logos shown in the moving strip and on the About page, taken from the project files. Pictures: logo-<id>
 export const clients = [
-  ['genesis', 'Landlord Service Plans'], ['corliva', 'Corliva'], ['monivo', 'Monivo'], ['kasastay', 'KasaStay'], ['nuxeva', 'Nuxeva'],
+  ['genesis', 'Landlord Service Plans'], ['corliva', 'Corliva'], ['kasastay', 'KasaStay'], ['nuxeva', 'Nuxeva'],
   ['worldcafe', 'World Café'], ['midrak', 'Midrak AI'], ['benefyr', 'Benefyr'], ['lifelaunch', 'LifeLaunch'], ['sevana', 'Sevana']
 ].map(([id, name]) => ({ logo: `logo-${id}`, name }));
 

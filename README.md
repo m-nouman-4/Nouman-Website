@@ -27,7 +27,7 @@ npm run preview   # look at the finished site
 
 ## Publishing
 
-Every push to `main` builds the site and publishes it to GitHub Pages (`.github/workflows/deploy.yml`).
+Vercel builds and publishes the site from this repository on every push to `main`. The address in links, the sitemap and share pictures comes from Vercel, so adding your own domain there needs no code change.
 
 - `draft` in `src/data/site.js` asks search engines not to list the site. Set it to `false` at launch.
 - `formEndpoint` in the same file connects the forms to a form service. Until it is set, the forms ask visitors to email instead.

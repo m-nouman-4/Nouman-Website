@@ -30,7 +30,7 @@ import { site, about, clients } from '../data/site.js';
   </div></section>
 
   <section class="section"><div class="wrap stack"><Heading strong="Trusted" soft="Clients" centre />
-    <ul class="brand-boxes">{clients.map((c, i) => <li data-reveal="up" style={`--d:${(i % 5) * 100}ms`}><Pic name={c.logo} alt={c.name} /></li>)}</ul></div></section>
+    <ul class="brand-boxes">{clients.map((c, i) => <li data-reveal="up" style={`--d:${(i % 3) * 100}ms`}><Pic name={c.logo} alt={c.name} /></li>)}</ul></div></section>
 
   <section class="section light"><div class="wrap stack"><Heading strong="From Concept to Launch" centre />
     <div class="timeline"><div class="round" data-reveal="shrink"><Pic name="timeline" class="cover" /></div>
