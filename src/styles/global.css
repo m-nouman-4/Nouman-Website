@@ -142,7 +142,7 @@ h4 { font-size: var(--h4); line-height: 1.25; }
 .marquee { margin-top: 44px; overflow: hidden; mask: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
 .marquee ul { display: flex; width: max-content; } .marquee li { padding-right: 100px; flex: none; }
 .brands h2 { font-size: 20px; font-weight: 500; letter-spacing: 0; line-height: 1.4; } .marquee ul { align-items: center; } .marquee img { height: 58px; width: auto; max-width: none; } .marquee img[src*=nuxeva], .marquee img[src*=corliva], .marquee img[src*=benefyr], .marquee img[src*=worldcafe], .marquee img[src*=monivo] { height: 42px; } .marquee img[src*=nuxeva] { height: 24px; } .marquee img[src*=midrak], .marquee img[src*=genesis] { height: 78px; }
-.motion .marquee ul { animation: slide 36s linear infinite; }
+.marquee ul { animation: slide 36s linear infinite; }
 @keyframes slide { to { transform: translateX(-50%); } }
 @media (max-width: 767px) { .marquee li { padding-right: 56px; } .marquee img { zoom: .8; } }
 

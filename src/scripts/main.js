@@ -1,7 +1,13 @@
 // All behaviour for the site. No libraries.
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const $ = (s, el = document) => el.querySelector(s);
-const motion = document.documentElement.classList.contains('motion');
+const root = document.documentElement;
+// On a slow connection the page gives up on animations before this file arrives. Bring them back if the visitor is still near the top.
+if (!root.classList.contains('motion') && !matchMedia('(prefers-reduced-motion: reduce)').matches && scrollY < innerHeight / 2) {
+  $$('[data-reveal]').forEach((el) => el.getBoundingClientRect().top < innerHeight && el.classList.add('in'));
+  root.classList.add('motion');
+}
+const motion = root.classList.contains('motion');
 const clamp = (n) => Math.min(1, Math.max(0, n));
 const seg = (p, a, b) => clamp((p - a) / (b - a));
 window.__ready = true;
