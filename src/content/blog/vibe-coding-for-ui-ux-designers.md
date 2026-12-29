@@ -4,7 +4,7 @@ title: "Vibe Coding Is a Game Changer for UI/UX Designers"
 category: "AI and design"
 date: "2026-06"
 image: "blog-2"
-bottom: ["lifelaunch-2","ovro-2"]
+bottom: ["lifelaunch-2","luri-2"]
 ---
 
 A few years ago, designers were expected to stop at wireframes and prototypes. Today, the lines between design and development are becoming increasingly blurred.

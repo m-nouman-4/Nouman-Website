@@ -118,7 +118,7 @@ export const services = [
     form: 'Logos, brand assets, social media creatives and marketing graphics.'
   }
 // projects shown in each service's pictures: home page row, then the two on the Services page
-].map((s, i) => ({ ...s, image: `svc-${i + 1}`, shows: [['Monivo', 'KasaStay', 'Monivo'], ['Corliva', 'Genesis Landlord', 'Corliva'], ['Sevana', 'Sevana', 'Ovro'], ['Pay2Win', 'LifeLaunch', 'Pay2Win']][i], pageImages: [`svc-page-${i * 2 + 1}`, `svc-page-${i * 2 + 2}`], steps: s.steps.map((t, n) => ({ title: (s.stepNames || steps)[n], text: t })) }));
+].map((s, i) => ({ ...s, image: `svc-${i + 1}`, shows: [['Monivo', 'KasaStay', 'Monivo'], ['Corliva', 'Genesis Landlord', 'Corliva'], ['Sevana', 'Sevana', 'TrueBrush'], ['Pay2Win', 'LifeLaunch', 'Pay2Win']][i], pageImages: [`svc-page-${i * 2 + 1}`, `svc-page-${i * 2 + 2}`], steps: s.steps.map((t, n) => ({ title: (s.stepNames || steps)[n], text: t })) }));
 
 export const why = [
   { title: 'Problem First', text: 'Great design is about solving real problems. I start with user behaviour, pain points and business goals, not decoration.' },

@@ -46,9 +46,6 @@ export const works = [
   { slug: 'nuxeva', card: 'Nuxeva', client: 'AI video editor', tag: 'Web Design', title: 'Nuxeva AI Video Editor Website', type: 'Marketing Website', colour: '#d61fd6', shots: [1, 3],
     summary: 'A landing page for an AI editor that helps creators finish short videos faster.',
     objective: ['Explain an AI product to creative people.', 'Show the editing process instead of describing it.'], features: ['Cinematic hero with one action', 'Numbered workflow with interface views', 'Showcase and pricing sections'], designed: ['Complete landing page', 'Dark visual style', 'Feature illustrations'] },
-  { slug: 'ovro', card: 'Ovro', client: 'AI real estate video engine', tag: 'Web Design', title: 'Ovro Real Estate Video Website', type: 'Marketing Website', colour: '#0b66ff', shots: [2, 3],
-    summary: 'A website for an AI product that turns ordinary listing photos into cinematic property videos.',
-    objective: ['Show the value of the product within seconds.', 'Make an automated process feel simple and trustworthy.'], features: ['Video-led hero section', 'Side-by-side comparison with the traditional workflow', 'Four clear steps from upload to publishing'], designed: ['Complete landing page', 'Light and dark versions', 'Icons and section patterns'] },
   { slug: 'pay2win', card: 'Pay2Win', client: 'Game boosting marketplace', tag: 'UI/UX Design', title: 'Pay2Win Game Services Marketplace', type: 'Marketplace', colour: '#7c3aed', shots: [2, 3, 4],
     summary: 'A marketplace where players compare boosting, coaching and account offers in a dark, game-inspired interface.',
     objective: ['Help players find the right service quickly.', 'Build trust around ordering and payment.'], features: ['Quick order card in the hero', 'Service cards with clear prices and benefits', 'Account listings with filters'], designed: ['Landing page', 'Service and marketplace sections', 'A dark visual style'] }

@@ -4,7 +4,7 @@ title: "If Your Design Doesn’t Tell a Story, Who Will Listen?"
 category: "Product design"
 date: "2026-06"
 image: "blog-4"
-bottom: ["ovro-3","sevana-3"]
+bottom: ["truebrush-3","sevana-3"]
 ---
 
 Great design is more than colors, layouts, and beautiful screens.
