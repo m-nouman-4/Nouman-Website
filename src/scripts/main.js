@@ -48,9 +48,12 @@ if (motion) {
     const t = seg(p, 0, 0.5), u = 1 - t;
     el.firstElementChild.style.transform = t === 1 ? '' : `perspective(1400px) translateY(${u * 20}%) rotateX(${u * -10}deg) scale(${0.75 + t * 0.25})`;
   }, 0.08));
+  // On smaller screens the rows travel less and settle sooner, so no text is cut off while it is being read.
+  const narrow = matchMedia('(max-width: 1199px)');
   add($('[data-awards]'), (p) => $$('.award').forEach((el, i) => {
-    const t = seg(p, [0, 0.15, 0.25, 0.35][i] ?? 0.35, [0.4, 0.5, 0.6, 0.7][i] ?? 0.7);
-    el.style.transform = `translateX(${(1 - t) * ([50, 50, 70, 80][i] ?? 80)}%)`;
+    const k = narrow.matches ? 0.5 : 1;
+    const t = seg(p, ([0, 0.15, 0.25, 0.35][i] ?? 0.35) * k, ([0.4, 0.5, 0.6, 0.7][i] ?? 0.7) * k);
+    el.style.transform = `translateX(${(1 - t) * ([50, 50, 70, 80][i] ?? 80) * k}%)`;
   }), 0.08);
   $$('[data-zoom]').forEach((el) => add(el, (p) => { const from = +el.dataset.zoom; el.firstElementChild.style.transform = `scale(${(from - p * (from - 1)).toFixed(4)})`; }));
   add($('[data-timeline]'), (p) => $$('.step').forEach((s, i) => s.style.setProperty('--t', seg(p, [0, 0.28, 0.4, 0.5][i], [0.01, 0.32, 0.44, 0.55][i]))));
