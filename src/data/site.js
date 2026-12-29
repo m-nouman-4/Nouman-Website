@@ -62,7 +62,8 @@ export const text = {
 // Logos shown in the moving strip and on the About page, taken from the project files. Pictures: logo-<id>
 export const clients = [
   ['genesis', 'Landlord Service Plans'], ['corliva', 'Corliva'], ['kasastay', 'KasaStay'], ['nuxeva', 'Nuxeva'],
-  ['worldcafe', 'World Café'], ['midrak', 'Midrak AI'], ['benefyr', 'Benefyr'], ['lifelaunch', 'LifeLaunch'], ['sevana', 'Sevana']
+  ['worldcafe', 'World Café'], ['midrak', 'Midrak AI'], ['benefyr', 'Benefyr'], ['lifelaunch', 'LifeLaunch'], ['sevana', 'Sevana'],
+  ['bizfred', 'BizFred'], ['truebrush', 'TrueBrush by Modern Pilgrim'], ['pelis', 'Pelis TV']
 ].map(([id, name]) => ({ logo: `logo-${id}`, name }));
 
 export const about = {
@@ -150,10 +151,10 @@ export const jobs = [
     projects: [['KasaStay', 'Real estate marketplace', 'kasastay'], ['Midrak AI', 'Legal companion platform', 'midrak'], ['LifeLaunch AI', 'AI-powered life navigation platform', 'lifelaunch'], ['Nuxeva AI', 'Video editing platform', 'nuxeva']] },
   { title: 'HangulSoft', role: 'Product and Graphic Designer', icon: 'job-hangulsoft', years: 'Feb 2024 - Jan 2026', label: 'Full-time, remote', place: 'Lahore, Pakistan',
     text: 'Designed 10+ scalable digital products, turning complex SaaS workflows into intuitive, high-converting user experiences while managing brand visuals and collateral.',
-    projects: [['BizFerd', 'Freelancing SaaS platform'], ['TrueBrush', 'Shopify product'], ['Pelis', 'Movie entertainment app']] },
+    projects: [['BizFred', 'Freelancing SaaS platform', 'bizfred'], ['TrueBrush', 'Shopify product', 'truebrush'], ['Pelis', 'Movie entertainment app', 'pelis']] },
   { title: 'Luri', role: 'Product Designer, California-based team', icon: 'job-luri', years: 'Aug 2024 - Nov 2024', label: 'Part-time, remote', place: 'California, United States',
     text: 'Designed the core web platform of a US-based startup from end to end, simplifying complex workflows and creating marketing visuals to support brand growth.',
-    projects: [['Luri.ai', 'Law firm SaaS platform']] }
+    projects: [['Luri.ai', 'Law firm SaaS platform', 'luri']] }
 ];
 export const education = [
   { title: 'Lahore Garrison University', role: 'Bachelor’s degree, Computer Science', icon: 'job-education', years: 'Oct 2021 - Jul 2025', label: 'Education' },

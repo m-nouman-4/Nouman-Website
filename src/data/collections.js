@@ -22,6 +22,12 @@ export const works = [
   { slug: 'lifelaunch', card: 'LifeLaunch', client: 'Career, money and life skills', tag: 'SaaS Design', title: 'LifeLaunch AI Life Skills Dashboard', type: 'SaaS Web App', colour: '#f06a2a', shots: [2, 3],
     summary: 'An AI companion that helps people make steady progress in career, money, emotional wellness, life skills and relationships.',
     objective: ['Bring five areas of life into one friendly dashboard.', 'Turn big goals into small actions people can finish this week.'], features: ['Daily snapshot of mood, stress, energy and focus', 'Weekly roadmap with core actions and micro-goals', 'Check-ins, Ask AI and a resource library'], designed: ['Landing page', 'Sign-in and onboarding', 'Dashboard, weekly plan, check-in and settings screens'] },
+  { slug: 'bizfred', card: 'BizFred', client: 'Freelancing platform', tag: 'SaaS Design', title: 'BizFred Freelancing Platform', type: 'SaaS Web App', colour: '#3bb67d', shots: [2, 3, 4],
+    summary: 'A freelancing platform where people find jobs, agree offers and follow their earnings in one place.',
+    objective: ['Bring jobs, messages and money into one workspace.', 'Show every fact a freelancer needs before applying.'], features: ['Dashboard with earnings, active projects and job status', 'Chat with fixed price or hourly offers', 'Service pages with three packages and reviews'], designed: ['Dashboard, job search and job details', 'Messages, offers and service creation', 'Profile, payments and settings'] },
+  { slug: 'pelis', card: 'Pelis TV', client: 'Movie and TV streaming', tag: 'Mobile App', title: 'Pelis TV Streaming App', type: 'Mobile App', colour: '#e99c10', shots: [1, 2, 3],
+    summary: 'A dark, focused mobile app for movies, shows and live TV.',
+    objective: ['Help people find something to watch in fewer taps.', 'Make the premium plans easy to compare.'], features: ['Home with a featured film, genres and live TV', 'Movie page with story, cast, trailers and similar titles', 'Favourites, subscription and settings'], designed: ['Core mobile screens', 'A dark style with one orange accent', 'Reusable cards, buttons and tabs'] },
   { slug: 'midrak', card: 'Midrak AI', client: 'AI legal assistant', tag: 'UI/UX Design', title: 'Midrak AI Legal Assistant', type: 'SaaS Website & Web App', colour: '#0f8f86', shots: [2, 3],
     summary: 'A bilingual workspace that helps legal teams analyze, summarize and flag risks in Arabic and English contracts.',
     objective: ['Explain a technical AI product in plain language.', 'Make contract risks easy to spot and trace.'], features: ['Clause list with risks highlighted', 'Executive summaries and cited answers', 'Arabic and English side by side'], designed: ['Marketing landing page', 'Sign-in and trial flow', 'User and admin areas'] },
@@ -31,6 +37,12 @@ export const works = [
   { slug: 'benefyr', card: 'Benefyr', client: 'Insurance verification', tag: 'SaaS Design', title: 'Benefyr Front Desk Verification', type: 'Healthcare SaaS', colour: '#0db7b4', shots: [2, 3],
     summary: 'A verification system that helps clinic front desks check a patient’s cover before the visit.',
     objective: ['Make eligibility clear at a glance.', 'Keep checks, visits and invoices in one place.'], features: ['Guided verification from the insurance card', 'History that explains each result', 'Visit tracker by day, week and month'], designed: ['Dashboard and verification flow', 'Visit tracker and patient records', 'Estimates, invoices and settings'] },
+  { slug: 'truebrush', card: 'TrueBrush', client: 'Natural oral care store', tag: 'Shopify Design', title: 'TrueBrush Shopify Store', type: 'Shopify Store', colour: '#827c66', shots: [2, 3, 4],
+    summary: 'A Shopify store that introduces miswak, a natural tooth stick, as a calm daily ritual.',
+    objective: ['Explain an unfamiliar product before asking for the sale.', 'Make single packs and bundles easy to compare.'], features: ['Story-led home page with a pre-order bar', 'Product cards with monthly and one-time prices', 'Product page with gallery, benefits and Shop Pay'], designed: ['Home page', 'Two product pages', 'About and Contact pages'] },
+  { slug: 'luri', card: 'Luri.ai', client: 'AI tools for legal work', tag: 'UI/UX Design', title: 'Luri.ai Legal AI Platform', type: 'SaaS Website & Web App', colour: '#4c8fc6', shots: [2, 3, 4],
+    summary: 'A website and sign-up journey for AI tools that support law students and attorneys.',
+    objective: ['Explain several AI tools under one brand.', 'Make plans and limits easy to compare.'], features: ['Landing page with one clear promise', 'Matching cards for each AI tool', 'Pricing with a monthly and yearly switch'], designed: ['Landing and pricing pages', 'Login, sign-up and payment screens', 'Mobile versions'] },
   { slug: 'nuxeva', card: 'Nuxeva', client: 'AI video editor', tag: 'Web Design', title: 'Nuxeva AI Video Editor Website', type: 'Marketing Website', colour: '#d61fd6', shots: [1, 3],
     summary: 'A landing page for an AI editor that helps creators finish short videos faster.',
     objective: ['Explain an AI product to creative people.', 'Show the editing process instead of describing it.'], features: ['Cinematic hero with one action', 'Numbered workflow with interface views', 'Showcase and pricing sections'], designed: ['Complete landing page', 'Dark visual style', 'Feature illustrations'] },
@@ -55,7 +67,7 @@ export const homeCases = [
 ].map((c) => ({ ...c, image: `${c.slug}-card`, summary: works.find((w) => w.slug === c.slug).summary }));
 
 // Projects shown on the home page. All of them are on /work/
-export const homeWorks = works.slice(0, 8);
+export const homeWorks = works.slice(0, 10);
 
 export const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 // Accepts 2026-06-25, or 2026-06 when only the month is known
