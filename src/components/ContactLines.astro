@@ -1,9 +1,9 @@
 ---
 import Icon from './Icon.astro';
-import { site, linkedin, behance } from '../data/site.js';
+import { site, linkedin, behance, whatsapp } from '../data/site.js';
 const { place = false } = Astro.props;
 ---
-{site.phone && <div class="contact-line"><span class="ico"><Icon name="phone" /></span><p><b>Call Today</b><a href={`tel:${site.phone.replace(/[^+\d]/g, '')}`}>{site.phone}</a></p></div>}
+{site.whatsapp && <div class="contact-line"><span class="ico"><Icon name="whatsapp" /></span><p><b>WhatsApp</b><a href={whatsapp} target="_blank" rel="noopener">{site.whatsapp}</a></p></div>}
 <div class="contact-line"><span class="ico"><Icon name="linkedin" /></span><p><b>LinkedIn</b><a href={linkedin} target="_blank" rel="noopener">noumanfarooqdesign</a></p></div>
 <div class="contact-line"><span class="ico"><Icon name="behance" /></span><p><b>Behance</b><a href={behance} target="_blank" rel="noopener">muhammadnouman2002</a></p></div>
 <div class="contact-line"><span class="ico"><Icon name="mail" /></span><p><b>Email Me</b><a href={`mailto:${site.email}`}>{site.email}</a></p></div>

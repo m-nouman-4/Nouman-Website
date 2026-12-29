@@ -7,7 +7,7 @@ import Form from '../components/Form.astro';
 import Icon from '../components/Icon.astro';
 import Pic from '../components/Pic.astro';
 import Cta from '../components/Cta.astro';
-import { site, linkedin, behance } from '../data/site.js';
+import { site, linkedin, behance, whatsapp } from '../data/site.js';
 ---
 <Base title="Contact" description="Let’s get in touch to share ideas, collaborate, and bring your vision to life.">
   <section class="inner light"><div class="wrap">
@@ -16,6 +16,6 @@ import { site, linkedin, behance } from '../data/site.js';
       <div data-reveal="right"><Form name="contact"><label><span>Full Name</span><input name="name" autocomplete="name" required /></label><label><span>Email</span><input type="email" name="email" autocomplete="email" required /></label><label><span>Project Brief</span><textarea name="message" required></textarea></label><Button label="Send your Query" look="dark" plain full /></Form></div></div>
   </div></section>
   <section class="section"><div class="wrap stack"><Heading pill="Reach out to me" strong="I’d love to" soft="hear from you" text={`Or just reach out directly to ${site.email}`} centre />
-    <ul class="reach">{site.phone && <li data-reveal="up"><span class="ico"><Icon name="phone" /></span><h3>Call me Directly</h3><a href={`tel:${site.phone.replace(/[^+\d]/g, '')}`}>{site.phone}</a></li>}<li data-reveal="up"><span class="ico"><Icon name="linkedin" /></span><h3>Connect on LinkedIn</h3><a href={linkedin} target="_blank" rel="noopener">noumanfarooqdesign</a></li><li data-reveal="up" style="--d:100ms"><span class="ico"><Icon name="behance" /></span><h3>See my Behance</h3><a href={behance} target="_blank" rel="noopener">muhammadnouman2002</a></li><li data-reveal="up" style="--d:200ms"><span class="ico"><Icon name="mail" /></span><h3>Email Me</h3><a href={`mailto:${site.email}`}>{site.email}</a></li><li data-reveal="up" style="--d:300ms"><span class="ico"><Icon name="pin" /></span><h3>Based In</h3><p>{site.location}</p></li></ul></div></section>
+    <ul class="reach">{site.whatsapp && <li data-reveal="up"><span class="ico"><Icon name="whatsapp" /></span><h3>Chat on WhatsApp</h3><a href={whatsapp} target="_blank" rel="noopener">{site.whatsapp}</a></li>}<li data-reveal="up"><span class="ico"><Icon name="linkedin" /></span><h3>Connect on LinkedIn</h3><a href={linkedin} target="_blank" rel="noopener">noumanfarooqdesign</a></li><li data-reveal="up" style="--d:100ms"><span class="ico"><Icon name="behance" /></span><h3>See my Behance</h3><a href={behance} target="_blank" rel="noopener">muhammadnouman2002</a></li><li data-reveal="up" style="--d:200ms"><span class="ico"><Icon name="mail" /></span><h3>Email Me</h3><a href={`mailto:${site.email}`}>{site.email}</a></li><li data-reveal="up" style="--d:300ms"><span class="ico"><Icon name="pin" /></span><h3>Based In</h3><p>{site.location}</p></li></ul></div></section>
   <Cta />
 </Base>

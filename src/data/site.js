@@ -26,7 +26,7 @@ export const site = {
   audience: '4,500+', audienceLabel: 'LinkedIn followers', audienceNote: 'Design with purpose. Results with impact.',
   description: 'Portfolio of Nouman Farooq, a product designer creating UI/UX for SaaS, dashboards and mobile apps.',
   email: 'noumanfarooq2002@gmail.com',
-  phone: '+92 311 4064121', // shown in the contact sections; leave empty to hide it
+  whatsapp: '+92 311 4064121', // opens a WhatsApp chat from the contact sections; leave empty to hide it
   location: 'Lahore, Punjab, Pakistan',
   based: 'Based in Lahore, Pakistan',
   bookingUrl: '/contact/', // or your Calendly link
@@ -40,6 +40,7 @@ export const site = {
   ]
 };
 export const linkedin = site.socials[0].href;
+export const whatsapp = `https://wa.me/${site.whatsapp.replace(/\D/g, '')}`;
 export const behance = site.socials[1].href;
 
 export const nav = [
