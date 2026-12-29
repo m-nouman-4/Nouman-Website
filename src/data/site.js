@@ -32,16 +32,18 @@ export const site = {
   bookingUrl: '/contact/', // or your Calendly link
   formEndpoint: '', // address of a form service (Formspree, Basin, your own API); receives JSON by POST
   youtubeId: '', // the part after "v=" in a YouTube link; empty plays the local clip instead
-  // Icons available: linkedin, mail, dribbble, behance, facebook
+  // Icons available: linkedin, mail, dribbble, behance, instagram, facebook
   socials: [
     { name: 'LinkedIn', icon: 'linkedin', href: 'https://www.linkedin.com/in/noumanfarooqdesign' },
     { name: 'Behance', icon: 'behance', href: 'https://www.behance.net/muhammadnouman2002' },
+    { name: 'Instagram', icon: 'instagram', href: 'https://www.instagram.com/nouman.design/' },
     { name: 'Email', icon: 'mail', href: 'mailto:noumanfarooq2002@gmail.com' }
   ]
 };
 export const linkedin = site.socials[0].href;
 export const whatsapp = `https://wa.me/${site.whatsapp.replace(/\D/g, '')}`;
 export const behance = site.socials[1].href;
+export const instagram = site.socials[2].href;
 
 export const nav = [
   { label: 'Home', href: to('/') },
@@ -172,9 +174,9 @@ export const cta = {
 
 // Set a price (a number, in US dollars) and it replaces "On request" everywhere.
 export const plans = [
-  { slug: 'starter-plan', name: 'Starter Plan', price: null, text: 'Best for a landing page or a small website', features: ['UI/UX design for a few key screens', 'Wireframes and structure', 'Responsive layouts', 'Organised Figma files'] },
-  { slug: 'professional-plan', name: 'Professional Plan', price: null, popular: true, text: 'Best for a complete website or mobile app', features: ['Full UI/UX design', 'User flows and wireframes', 'Interactive prototype', 'Reusable components', 'Developer handoff'] },
-  { slug: 'premium-plan', name: 'Premium Plan', price: null, text: 'Best for SaaS products and complex dashboards', features: ['End-to-end product design', 'Research and usability review', 'User and admin areas', 'Design system', 'Developer handoff and QA'] }
+  { slug: 'starter-plan', name: 'Starter Plan', price: null, text: 'Best for a landing page or a small website', features: ['UI/UX design for a few key screens', 'Frontend design', 'Wireframes and structure', 'Responsive layouts', 'Organised Figma files'] },
+  { slug: 'professional-plan', name: 'Professional Plan', price: null, popular: true, text: 'Best for a complete website or mobile app', features: ['Full UI/UX design', 'Frontend design', 'User flows and wireframes', 'Interactive prototype', 'Reusable components', 'Developer handoff'] },
+  { slug: 'premium-plan', name: 'Premium Plan', price: null, text: 'Best for SaaS products and complex dashboards', features: ['End-to-end product design', 'Frontend design', 'Research and usability review', 'User and admin areas', 'Design system', 'Developer handoff and QA'] }
 ];
 export const priceOf = (plan) => (plan.price ? `$${plan.price}` : 'On request');
 export const customPlan = { title: 'Custom UI/UX Design Plan', text: 'Every project is unique, and sometimes standard plans don’t cover all your needs. The Custom Plan is designed around yours.' };
