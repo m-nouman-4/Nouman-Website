@@ -2,6 +2,7 @@
 // Projects are the list below. Case studies and posts are the Markdown files in src/content.
 // Add an item or a file and its page is created for you.
 // Pictures use the art name, or the slug if there is none: <slug>-card for lists, <slug>-wide for the top of the page, <slug>-tall for the home slider, <slug>-1, -2... for screens.
+// Add live: 'https://...' to show a Visit Live Site button on the project page and its case study.
 
 export const works = [
   { slug: 'genesis-landlord', art: 'genesis', card: 'Genesis Landlord', client: 'Property service platform', tag: 'SaaS Design', title: 'Genesis Landlord Service Platform', type: 'Multi-role Web App', colour: '#123d99', shots: [2, 3, 4],
@@ -13,9 +14,12 @@ export const works = [
   { slug: 'monivo', card: 'Monivo', client: 'Personal and business finance', tag: 'Web & Mobile App', title: 'Monivo Finance Platform', type: 'Fintech Web & Mobile App', colour: '#ea580c', shots: [2, 3],
     summary: 'A finance platform for balances, spending and approvals, designed for desktop and mobile.',
     objective: ['Serve individuals, owners, employees and admins with one system.', 'Keep several currencies easy to compare.'], features: ['Wallet cards for each currency', 'Company card with limit and freeze', 'Approval and risk queues'], designed: ['Desktop dashboard', 'Eight mobile screens', 'Desktop and mobile components'] },
-  { slug: 'kasastay', card: 'KasaStay', client: 'Property booking marketplace', tag: 'Web & Mobile App', title: 'KasaStay Property Marketplace', type: 'Marketplace Web & Mobile App', colour: '#08bdb8', shots: [2, 3],
+  { slug: 'kasastay', card: 'KasaStay', client: 'Property booking marketplace', tag: 'Web & Mobile App', title: 'KasaStay Property Marketplace', type: 'Marketplace Web & Mobile App', colour: '#08bdb8', shots: [2, 3], live: 'https://www.kasastay.com/en',
     summary: 'A marketplace for guesthouses, hotels, rentals and commercial property in Cameroon.',
     objective: ['Help guests trust a place before they book.', 'Keep short stays, long stays and commercial property easy to tell apart.'], features: ['Search-first website in French', 'Verified listings with reviews and clear prices', 'Admin panel with platform analytics'], designed: ['Marketing website', 'Guest and property owner mobile screens', 'Admin dashboard'] },
+  { slug: 'apttool', card: 'Apt-Tool', client: 'Process mapping platform', tag: 'SaaS Design', title: 'Apt-Tool Process Mapping Platform', type: 'SaaS Web App', colour: '#335e4b', shots: [2, 3, 4], live: 'https://www.apttool.org/',
+    summary: 'A web app that maps an organization as a system, from the big picture down to each step in a process.',
+    objective: ['Show how systems, subsystems and processes fit together.', 'Make every change to a process easy to see and undo.'], features: ['Process flow diagrams with value added and non-value added lanes', 'Version history with side by side comparison', 'FMEA risk tables linked to each process'], designed: ['Admin, editor and viewer dashboards', 'System maps, diagrams, audit log and exports', 'Subscription plans, settings and mobile screens'] },
   { slug: 'sevana', card: 'Sevana', client: 'Mental wellbeing platform', tag: 'Web Design', title: 'Sevana Mental Wellbeing Platform', type: 'Website & Web App', colour: '#6b9788', shots: [2, 3, 4],
     summary: 'A calm, private place for people living with serious mental illness, and the people who care for them, to see what is changing and share it with those who can help.',
     objective: ['Speak to individuals, care partners, family and professionals without overwhelming any of them.', 'Make privacy and control clear from the first screen.'], features: ['A tailored page for each audience', 'Daily check-ins and a timeline of life and health events', 'A crisis support bar with direct help'], designed: ['Responsive marketing website', 'Product areas for each role, plus admin', 'A shared component library'] },
@@ -43,7 +47,7 @@ export const works = [
   { slug: 'luri', card: 'Luri.ai', client: 'AI tools for legal work', tag: 'UI/UX Design', title: 'Luri.ai Legal AI Platform', type: 'SaaS Website & Web App', colour: '#4c8fc6', shots: [2, 3, 4],
     summary: 'A website and sign-up journey for AI tools that support law students and attorneys.',
     objective: ['Explain several AI tools under one brand.', 'Make plans and limits easy to compare.'], features: ['Landing page with one clear promise', 'Matching cards for each AI tool', 'Pricing with a monthly and yearly switch'], designed: ['Landing and pricing pages', 'Login, sign-up and payment screens', 'Mobile versions'] },
-  { slug: 'nuxeva', card: 'Nuxeva', client: 'AI video editor', tag: 'Web Design', title: 'Nuxeva AI Video Editor Website', type: 'Marketing Website', colour: '#d61fd6', shots: [1, 3],
+  { slug: 'nuxeva', card: 'Nuxeva', client: 'AI video editor', tag: 'Web Design', title: 'Nuxeva AI Video Editor Website', type: 'Marketing Website', colour: '#d61fd6', shots: [1, 3], live: 'https://www.nuxeva.ai/',
     summary: 'A landing page for an AI editor that helps creators finish short videos faster.',
     objective: ['Explain an AI product to creative people.', 'Show the editing process instead of describing it.'], features: ['Cinematic hero with one action', 'Numbered workflow with interface views', 'Showcase and pricing sections'], designed: ['Complete landing page', 'Dark visual style', 'Feature illustrations'] },
   { slug: 'pay2win', card: 'Pay2Win', client: 'Game boosting marketplace', tag: 'UI/UX Design', title: 'Pay2Win Game Services Marketplace', type: 'Marketplace', colour: '#7c3aed', shots: [2, 3, 4],

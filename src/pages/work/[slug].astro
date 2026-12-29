@@ -20,7 +20,7 @@ const lists = [['Objective', w.objective], ['Key Features Designed', w.features]
     <dl class="fact-row"><div><dt>Project</dt><dd>{w.card}</dd></div><div><dt>Tool used</dt><dd>{w.tools}</dd></div><div><dt>Color</dt><dd><span class="swatch" style={`background:${w.colour}`}></span>{w.colour}</dd></div><div><dt>Project Type</dt><dd>{w.type}</dd></div></dl>
     <div class="points">{lists.map(([title, items]) => <div data-reveal="up"><h2>{title}</h2><ul class="bullets">{items.map((i) => <li>{i}</li>)}</ul></div>)}</div>
     <div class:list={['shots', { two: w.gallery.length !== 3 }]}>{w.gallery.map((g, i) => <div data-reveal="up" style={`--d:${(i % 2) * 150}ms`}><Pic name={g} alt={`${w.card} screen`} /></div>)}</div>
-    {study && <div data-reveal="up"><Button href={`/case-study/${study.slug}/`} label="Read the Case Study" look="dark" /></div>}
+    {(w.live || study) && <div class="btn-row" data-reveal="up">{w.live && <Button href={w.live} label="Visit Live Site" target="_blank" rel="noopener" />}{study && <Button href={`/case-study/${study.slug}/`} label="Read the Case Study" look="dark" />}</div>}
   </div></section>
   <section class="section"><div class="wrap stack"><Heading strong="Other" soft="projects" />
     <div class="card-grid">{others.map((o, i) => <div data-reveal="up" style={`--d:${(i % 2) * 150}ms`}><Card href={`/work/${o.slug}/`} image={o.image} disc="View Work" title={o.card} text={o.client} tag={o.tag} /></div>)}</div></div></section>

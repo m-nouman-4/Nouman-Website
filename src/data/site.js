@@ -63,7 +63,7 @@ export const text = {
 export const clients = [
   ['genesis', 'Landlord Service Plans'], ['corliva', 'Corliva'], ['kasastay', 'KasaStay'], ['nuxeva', 'Nuxeva'],
   ['worldcafe', 'World Café'], ['midrak', 'Midrak AI'], ['benefyr', 'Benefyr'], ['lifelaunch', 'LifeLaunch'], ['sevana', 'Sevana'],
-  ['bizfred', 'BizFred'], ['truebrush', 'TrueBrush by Modern Pilgrim'], ['pelis', 'Pelis TV']
+  ['bizfred', 'BizFred'], ['truebrush', 'TrueBrush by Modern Pilgrim'], ['pelis', 'Pelis TV'], ['apttool', 'Apt-Tool']
 ].map(([id, name]) => ({ logo: `logo-${id}`, name }));
 
 export const about = {
