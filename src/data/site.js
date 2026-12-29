@@ -26,7 +26,7 @@ export const site = {
   audience: '4,500+', audienceLabel: 'LinkedIn followers', audienceNote: 'Design with purpose. Results with impact.',
   description: 'Portfolio of Nouman Farooq, a product designer creating UI/UX for SaaS, dashboards and mobile apps.',
   email: 'noumanfarooq2002@gmail.com',
-  phone: '', // add a number and it appears in the contact sections
+  phone: '+92 311 4064121', // shown in the contact sections; leave empty to hide it
   location: 'Lahore, Punjab, Pakistan',
   based: 'Based in Lahore, Pakistan',
   bookingUrl: '/contact/', // or your Calendly link
@@ -141,12 +141,26 @@ export const testimonials = [
   { name: 'Zagham Shahzad', role: 'Founder & CEO, UX Engineer', quote: 'I had the pleasure of working with Muhammad Nouman and was consistently impressed by his creativity, professionalism, and attention to detail.' }
 ];
 
-export const experience = [
-  { title: 'SiliconNexus', role: 'Product Designer, web, mobile and SaaS', icon: 'award-a', years: 'Feb 2026 - Present', label: 'Full-time' },
-  { title: 'HangulSoft', role: 'Product Designer, client projects', icon: 'award-b', years: 'Feb 2024 - Jan 2026', label: 'Full-time, remote' },
-  { title: 'Luri', role: 'Product Designer, California-based team', icon: 'award-c', years: 'Aug 2024 - Nov 2024', label: 'Part-time, remote' },
-  { title: 'Lahore Garrison University', role: 'Bachelor’s degree, Computer Science', icon: 'award-a', years: 'Oct 2021 - Jul 2025', label: 'Education' }
+// Jobs and education, from Nouman’s CV and LinkedIn. The home page shows the short version, the About page shows everything.
+// projects: [name, what it is, page on this site if there is one]
+export const jobs = [
+  { title: 'SiliconNexus', role: 'Product Designer, web, mobile and SaaS', icon: 'job-siliconnexus', years: 'Feb 2026 - Present', label: 'Full-time, on-site', place: 'Lahore, Pakistan',
+    text: 'Designed 15+ SaaS, web and mobile products, turning business requirements into intuitive user experiences in close collaboration with clients and developers.',
+    projects: [['KasaStay', 'Real estate marketplace', 'kasastay'], ['Midrak AI', 'Legal companion platform', 'midrak'], ['LifeLaunch AI', 'AI-powered life navigation platform', 'lifelaunch'], ['Nuxeva AI', 'Video editing platform', 'nuxeva']] },
+  { title: 'HangulSoft', role: 'Product and Graphic Designer', icon: 'job-hangulsoft', years: 'Feb 2024 - Jan 2026', label: 'Full-time, remote', place: 'Lahore, Pakistan',
+    text: 'Designed 10+ scalable digital products, turning complex SaaS workflows into intuitive, high-converting user experiences while managing brand visuals and collateral.',
+    projects: [['BizFerd', 'Freelancing SaaS platform'], ['TrueBrush', 'Shopify product'], ['Pelis', 'Movie entertainment app']] },
+  { title: 'Luri', role: 'Product Designer, California-based team', icon: 'job-luri', years: 'Aug 2024 - Nov 2024', label: 'Part-time, remote', place: 'California, United States',
+    text: 'Designed the core web platform of a US-based startup from end to end, simplifying complex workflows and creating marketing visuals to support brand growth.',
+    projects: [['Luri.ai', 'Law firm SaaS platform']] }
 ];
+export const education = [
+  { title: 'Lahore Garrison University', role: 'Bachelor’s degree, Computer Science', icon: 'job-education', years: 'Oct 2021 - Jul 2025', label: 'Education' },
+  { title: 'Defence Degree College', role: 'ICS, Computer Science', icon: 'job-education', years: '2020', label: 'Education' }
+];
+export const experience = [...jobs, ...education];
+export const languages = [['English', 'Professional'], ['Urdu', 'Native'], ['Hindko', 'Native']];
+export const toolkit = [['Figma', 'UI design and prototyping'], ['Adobe XD', 'UI design and prototyping'], ['Adobe Illustrator', 'Creative design'], ['Adobe Photoshop', 'Creative design'], ['Lovable', 'Vibe coding and design'], ['Claude', 'UX research and design']];
 
 export const cta = {
   title: 'Have a Complex Problem That Needs a Simple Product?',
